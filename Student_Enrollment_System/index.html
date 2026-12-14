@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information and Enrollment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student Information and Enrollment System</h1>
+  </header>
+
+  <main>
+    <!-- Input: collects data for both components -->
+    <form id="enrollmentForm" class="card" novalidate>
+      <fieldset>
+        <legend>Student Information</legend>
+
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" placeholder="2026-001" required>
+        <small class="error" id="studentIdError"></small>
+
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Juan Dela Cruz" required>
+        <small class="error" id="fullNameError"></small>
+
+        <label for="course">Course</label>
+        <input type="text" id="course" placeholder="BS Information Technology" required>
+        <small class="error" id="courseError"></small>
+
+        <label for="yearLevel">Year Level</label>
+        <select id="yearLevel" required>
+          <option value="">Select year level</option>
+          <option>First Year</option>
+          <option>Second Year</option>
+          <option>Third Year</option>
+          <option>Fourth Year</option>
+        </select>
+        <small class="error" id="yearLevelError"></small>
+      </fieldset>
+
+      <fieldset>
+        <legend>Enrollment Information</legend>
+
+        <label for="subjectName">Subject Name</label>
+        <input type="text" id="subjectName" placeholder="Introduction to Computing" required>
+        <small class="error" id="subjectNameError"></small>
+
+        <label for="enrollmentStatus">Enrollment Status</label>
+        <select id="enrollmentStatus" required>
+          <option value="">Select status</option>
+          <option>Enrolled</option>
+          <option>Pending</option>
+        </select>
+        <small class="error" id="enrollmentStatusError"></small>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Submit</button>
+        <button type="reset" class="secondary">Clear</button>
+      </div>
+    </form>
+
+    <!-- Output: shows the combined (integrated) record -->
+    <section class="card" aria-live="polite">
+      <p id="emptyMessage">No record yet. Fill out the form and click Submit.</p>
+
+      <div id="studentRecord" hidden>
+        <h2>Student Information</h2>
+        <dl>
+          <dt>Student ID</dt><dd id="showStudentId"></dd>
+          <dt>Full Name</dt><dd id="showFullName"></dd>
+          <dt>Course</dt><dd id="showCourse"></dd>
+          <dt>Year Level</dt><dd id="showYearLevel"></dd>
+        </dl>
+
+        <h2>Enrollment Information</h2>
+        <dl>
+          <dt>Subject Name</dt><dd id="showSubjectName"></dd>
+          <dt>Enrollment Status</dt><dd><span id="showEnrollmentStatus" class="badge"></span></dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
